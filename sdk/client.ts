@@ -10,7 +10,15 @@
  * All proprietary evaluation, traversal, and storage mechanics execute server-side.
  */
 
-import type { ApiResponse, HealthDriftReceipt, ProofPack, RelayEnvelope } from './types'
+import type {
+  ApiResponse,
+  HealthDriftReceipt,
+  ProofPack,
+  RelayEnvelope,
+  ResponseTable,
+  ResponseTableRowStatus,
+  SpocTopicTemplate,
+} from './types'
 
 export interface QensaiClientOptions {
   /** Base URL of the governance portal or API gateway (e.g., https://api.example.com). */
@@ -128,5 +136,41 @@ export class QensaiOpenClient {
       body: input,
       traceparent,
     })
+  }
+
+  /** Mark a staged Relay Desk item as handled without bypassing operator promotion gates. */
+  async resolveRelayItem(
+    ref: string,
+    resolution?: string,
+    traceparent?: string,
+  ): Promise<ApiResponse<{ matched: boolean; request_id: string | null }>> {
+    return this.request('/api/relay-desk-stage?action=resolve', {
+      method: 'POST',
+      body: { ref, resolution },
+      traceparent,
+    })
+  }
+
+  /** Fetch the governed Decision Response Table for a topic or workspace. */
+  async getResponseTable(
+    options: { topic?: string; status?: ResponseTableRowStatus; task?: string; thread?: string } = {},
+    traceparent?: string,
+  ): Promise<ApiResponse<ResponseTable>> {
+    const qs = new URLSearchParams()
+    if (options.topic) qs.set('topic', options.topic)
+    if (options.status) qs.set('status', options.status)
+    if (options.task) qs.set('task', options.task)
+    if (options.thread) qs.set('thread', options.thread)
+    const suffix = qs.toString() ? `?${qs.toString()}` : ''
+    return this.request(`/api/relay-response-table${suffix}`, { method: 'GET', traceparent })
+  }
+
+  /** List organization-scoped SPOC topic templates, optionally filtered by classification. */
+  async listSpocTopics(
+    classification?: string,
+    traceparent?: string,
+  ): Promise<ApiResponse<{ topics: SpocTopicTemplate[] }>> {
+    const suffix = classification ? `?classification=${encodeURIComponent(classification)}` : ''
+    return this.request(`/api/spoc-topics${suffix}`, { method: 'GET', traceparent })
   }
 }

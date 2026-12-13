@@ -121,6 +121,64 @@ export interface RelayEnvelope<TPayload extends Record<string, unknown> = Record
   created_at: string
 }
 
+export type ResponseTableRowStatus = 'pending' | 'staged' | 'posted'
+
+export interface ResponseTableRow {
+  row_id: string
+  task_id?: string | null
+  thread_id?: string | null
+  question: string
+  options: string[]
+  answer: string | null
+  status: ResponseTableRowStatus
+  updated_at?: string | null
+}
+
+export interface ResponseTable {
+  schema_version: 'qensai.response-table/v1'
+  workspace_id: string
+  topic_slug: string | null
+  oversight?: {
+    topic: string
+    spoc_key: string
+  }
+  rows: ResponseTableRow[]
+  generated_at: string
+}
+
+export interface SpocTopicTemplate {
+  topic_id: string
+  title: string
+  classification: string[]
+  keywords: string[]
+  description: string
+  scope: string
+}
+
+export interface SpocTopicCatalog {
+  schema_version: 'qensai.spoc-topic-catalog/v1'
+  classification_filter?: string | null
+  topics: SpocTopicTemplate[]
+  fetched_at: string
+}
+
+export interface RunCostReceipt {
+  schema_version: 'qensai.run-cost-receipt/v1'
+  run_id: string
+  total_cost: number
+  display: string
+  breakdown_lines: Array<{
+    label: string
+    tokens: string
+    cost: string
+  }>
+  budget_impact: {
+    daily_after: number
+    monthly_after: number
+  }
+  timestamp: string
+}
+
 export interface ApiEnvelopeMeta {
   action?: string
   ts: string

@@ -1,25 +1,38 @@
 {
   "name": "@qensai/open-surface",
-  "version": "0.1.0",
-  "description": "Public schemas, TypeScript client contracts, and standalone utilities for the QenSAi AI Governance & BI suite.",
+  "version": "0.2.0",
+  "description": "Public JSON schemas, TypeScript client contracts, tri-state governance claim primitives, and zero-dependency engineering utilities for the QenSAi AI Governance & BI Suite.",
   "type": "module",
   "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test tests/open-surface.test.mjs",
+    "lint:headers": "node tools/file-header-linter.mjs --root ."
+  },
   "exports": {
     ".": "./sdk/index.ts",
     "./claims": "./sdk/claims.ts",
     "./client": "./sdk/client.ts",
     "./utils/pii-scrubber": "./utils/pii-scrubber.js",
     "./utils/trace-context": "./utils/trace-context.js",
-    "./utils/azure-powerbi-auth": "./utils/azure-powerbi-auth.js"
+    "./utils/azure-powerbi-auth": "./utils/azure-powerbi-auth.js",
+    "./utils/json-shape-guard": "./utils/json-shape-guard.js",
+    "./utils/token-cost-meter": "./utils/token-cost-meter.js",
+    "./utils/blender-script-precheck": "./utils/blender-script-precheck.js",
+    "./utils/cloud-sync-sanitizer": "./utils/cloud-sync-sanitizer.js",
+    "./utils/tabular-bim-types": "./utils/tabular-bim-types.ts",
+    "./tools/file-header-linter": "./tools/file-header-linter.mjs"
   },
   "keywords": [
     "ai-governance",
     "prompt-forge",
     "proof-pack",
     "relay-desk",
+    "response-table",
+    "spoc",
     "w3c-trace-context",
     "pii-redaction",
-    "power-bi"
+    "power-bi",
+    "tabular-model"
   ],
   "engines": {
     "node": ">=20.0.0"

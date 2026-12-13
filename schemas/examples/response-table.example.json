@@ -1,0 +1,32 @@
+{
+  "schema_version": "qensai.response-table/v1",
+  "workspace_id": "9a1c4d20-7e31-4b55-8f2a-11c0e4d29a01",
+  "topic_slug": "crypto-agility-review",
+  "oversight": {
+    "topic": "crypto-agility-review",
+    "spoc_key": "ORG:crypto-agility-readiness-checklist"
+  },
+  "rows": [
+    {
+      "row_id": "dec-001",
+      "task_id": "task-demo-0104",
+      "thread_id": "relay-crypto-review-20261213",
+      "question": "Approve staging migration to hybrid post-quantum key exchange for API gateway?",
+      "options": ["Approve staging rollout", "Hold for benchmark review", "Reject"],
+      "answer": "Approve staging rollout",
+      "status": "posted",
+      "updated_at": "2026-12-13T18:10:00.000Z"
+    },
+    {
+      "row_id": "dec-002",
+      "task_id": "task-demo-0104",
+      "thread_id": "relay-crypto-review-20261213",
+      "question": "Require dual-signer verification before rotating production TLS roots?",
+      "options": ["Require dual-signer", "Single operator with audit receipt"],
+      "answer": null,
+      "status": "pending",
+      "updated_at": "2026-12-13T18:12:30.000Z"
+    }
+  ],
+  "generated_at": "2026-12-13T18:15:00.000Z"
+}

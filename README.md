@@ -5,33 +5,27 @@
 [![JSON Schema 2020-12](https://img.shields.io/badge/JSON%20Schema-2020--12-06b6d4.svg)](./schemas/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-22c55e.svg)](./package.json)
 
-> Public JSON schemas, TypeScript client contracts, and standalone engineering utilities for the **QenSAi AI Governance & BI Suite**.
+> Public JSON schemas, TypeScript client contracts, tri-state governance claim primitives, and zero-dependency engineering utilities for the **QenSAi AI Governance & BI Suite**.
 
-This repository publishes the **open integration surface** of the QenSAi ecosystem so engineers, auditors, and integrators can inspect our data contracts, claim semantics, and standalone utilities without exposing proprietary backend governance engines, intent-traversal logic, or core database schemas.
+This repository publishes the **open integration surface** of the QenSAi ecosystem so engineers, security reviewers, and integrators can inspect our data contracts, defensive boundaries, and standalone tooling without exposing proprietary backend governance engines, intent-traversal logic, or core database schemas.
 
 ---
 
-## What the Suite Does (Builder's Perspective)
-
-Modern AI applications fail in predictable ways: unverified model outputs get promoted into production workflows, missing telemetry silently renders as a "pass," and multi-agent tasks bypass human review. The QenSAi suite solves these problems by separating **consumer/builder workspaces** from a **governed control plane**:
+## What the Suite Covers (Builder's Perspective)
 
 1. **AIAGF Governance Control Plane**
-   - Multi-tenant governance portal and API gateway.
-   - Enforces stage-by-default task submission, organization-scoped drift verification, and cryptographic receipt emission.
-   - Treats governance telemetry as first-class evidence rather than best-effort logs.
-
-2. **Prompt Forge**
-   - Interactive prompt evaluation and side-by-side comparison workbench.
-   - Emits normalized **Proof Packs** (`qensai.proof-pack/v1`) where every governance claim (`governed`, `witnessed`, `sealed`, `lineageRecorded`, `scoreVerified`, `promoted`, `approved`) uses a strict **tri-state contract** (`measured_true | measured_false | unmeasured`).
-   - *Engineering invariant:* unmeasured fields are never coerced to `0` and never render as a vacuous pass.
-
-3. **Relay Desk**
-   - Governed multi-agent routing and workbench staging surface.
-   - Uses structured routing envelopes (`qensai.relay-envelope/v1`) with W3C `traceparent` correlation so held items, agent turns, and cross-workspace requests can be staged, audited, and resolved without bypassing operator promotion gates.
-
-4. **BI Workspaces (King PBI / Proposal Intel)**
-   - Enterprise Power BI, Microsoft Fabric, and Dataverse integration workspaces.
-   - Pairs governed proposal/reporting workflows with defense-in-depth PII scrubbing and Entra ID (Azure AD) service-principal authentication.
+   - Multi-tenant governance portal and API gateway enforcing stage-by-default submission, organization-scoped drift verification, and cryptographic receipt emission.
+2. **Prompt Forge & Tri-State Proof Packs**
+   - Emits normalized **Proof Packs** (`qensai.proof-pack/v1`) where every governance claim (`governed`, `witnessed`, `sealed`, `lineageRecorded`, `scoreVerified`, `promoted`, `approved`) uses a strict **tri-state contract** (`measured_true | measured_false | unmeasured`)—unrecorded signals never collapse to `0` and never silently pass.
+3. **Relay Desk, Decision Response Table & SPOC Coordination**
+   - Multi-agent staging and routing via correlated **Relay Envelopes** (`qensai.relay-envelope/v1`).
+   - Structured **Decision Response Tables** (`qensai.response-table/v1`) surfacing governed `question · options · answer · status` rows beside agent conversations.
+   - Organization-scoped **SPOC Topic Catalogs** (`qensai.spoc-topic-catalog/v1`) for deterministic topic routing and reusable governance scoping.
+4. **Enterprise BI Workspaces (Power BI / Fabric / Privacy Boundary)**
+   - Tabular Object Model (`.bim`) TypeScript contracts, Entra ID (Azure AD) client-credentials workspace resolution, and a strict **Cloud-Sync Privacy Sanitizer** that preserves schema shape while stripping every literal client cell value.
+5. **AI Execution Safety, Cost Metering & Provenance Tooling**
+   - Line-level static safety precheck + fail-closed reviewer-verdict parser for AI-generated Blender Python scripts.
+   - DoS-resistant JSON depth/key/array guards, 1 MiB body caps, SSRF-safe HTTPS URL validation, W3C Trace Context Level 1 propagation, multi-provider LLM token cost receipts, and a polyglot canonical file-header linter CLI.
 
 ---
 
@@ -39,52 +33,56 @@ Modern AI applications fail in predictable ways: unverified model outputs get pr
 
 ```text
 qensai-open-surface/
+├── .github/workflows/ci.yml                   # Automated Node 20/22 CI (tests + schema validation)
 ├── README.md                                  # Suite overview & quick start
-├── ARCHITECTURE.md                            # High-level system flow (black-box core)
+├── ARCHITECTURE.md                            # High-level system & privacy-boundary diagrams
 ├── LICENSE                                    # Apache-2.0 for open surface + proprietary backend notice
 ├── package.json                               # ESM package manifest (zero runtime dependencies)
-├── schemas/
-│   ├── proof-pack.schema.json                 # JSON Schema (Draft 2020-12) for Prompt Forge Proof Packs
-│   ├── health-drift-receipt.schema.json       # JSON Schema for Health & Drift Proof Receipts
-│   ├── relay-envelope.schema.json             # JSON Schema for Relay Desk routing envelopes
+├── schemas/                                   # JSON Schema (Draft 2020-12) contracts + read-only examples
+│   ├── proof-pack.schema.json
+│   ├── health-drift-receipt.schema.json
+│   ├── relay-envelope.schema.json
+│   ├── response-table.schema.json
+│   ├── spoc-topic-catalog.schema.json
+│   ├── run-cost-receipt.schema.json
 │   └── examples/
-│       ├── proof-pack.example.json            # Sanitized read-only Proof Pack sample
-│       ├── health-drift-receipt.example.json  # Sanitized read-only Health/Drift Receipt sample
-│       └── relay-envelope.example.json        # Sanitized read-only Relay Desk turn envelope
-├── sdk/
-│   ├── types.ts                               # Public TypeScript interfaces
-│   ├── claims.ts                              # Tri-state claim phrasing authority
-│   ├── client.ts                              # Lightweight HTTP client wrapper (W3C traceparent-aware)
-│   └── index.ts                               # Barrel export
-└── utils/
-    ├── pii-scrubber.js                        # Zero-dependency PII redaction (SSN, Luhn card, email, phone, IP, bank)
-    ├── trace-context.js                       # W3C Trace Context Level 1 + SQL-injection-safe comment formatter
-    └── azure-powerbi-auth.js                  # Entra ID client-credentials token & Power BI workspace resolver
+├── sdk/                                       # Public TypeScript contracts & HTTP client wrapper
+│   ├── types.ts
+│   ├── claims.ts                              # Single-authority tri-state claim phrasing
+│   ├── client.ts                              # W3C traceparent-aware client (Forge, Relay Desk, Response Table, SPOC)
+│   └── index.ts
+├── utils/                                     # Zero-dependency standalone engineering utilities
+│   ├── pii-scrubber.js                        # SSN, Luhn card, email, phone, IPv4, contextual bank redaction
+│   ├── trace-context.js                       # W3C Trace Context Level 1 + AsyncLocalStorage + safe SQL comments
+│   ├── json-shape-guard.js                    # JSON DoS shape caps, safe body parser, SSRF-safe HTTPS validator
+│   ├── token-cost-meter.js                    # Pure multi-provider token metering & run-cost receipt builder
+│   ├── blender-script-precheck.js             # Static safety scan & fail-closed reviewer parser for AI Blender Python
+│   ├── cloud-sync-sanitizer.js                # BI privacy boundary (strips literal cell values, preserves shape)
+│   ├── azure-powerbi-auth.js                  # Entra ID client-credentials & Power BI workspace resolver
+│   └── tabular-bim-types.ts                   # Power BI / Tabular Editor (.bim) contracts & safe naming helpers
+├── tools/
+│   └── file-header-linter.mjs                 # Polyglot canonical file-header & provenance scanner CLI
+└── tests/
+    └── open-surface.test.mjs                  # Zero-dependency `node:test` verification suite
 ```
 
 ---
 
-## Quick Start
+## Quick Start & Verification
 
-### 1. Render Auditable Tri-State Claims
+Run the full test and schema validation suite (requires Node.js >= 20, zero `npm install` needed):
 
-```ts
-import proofPack from './schemas/examples/proof-pack.example.json' with { type: 'json' }
-import { claimSentence, hasUnmeasuredClaims, UNMEASURED_CAVEAT } from './sdk/index.ts'
-import type { ClaimKey, ProofPack } from './sdk/index.ts'
-
-const pack = proofPack as ProofPack
-
-for (const key of Object.keys(pack.claims) as ClaimKey[]) {
-  console.log(`${key}: ${claimSentence(key, pack.claims[key])}`)
-}
-
-if (hasUnmeasuredClaims(pack.claims)) {
-  console.warn(UNMEASURED_CAVEAT)
-}
+```bash
+npm test
 ```
 
-### 2. Interact with Public Endpoints via `QensaiOpenClient`
+Run the standalone polyglot file-header linter CLI:
+
+```bash
+node tools/file-header-linter.mjs --root .
+```
+
+### Example: Relay Desk, Response Table & SPOC Client
 
 ```ts
 import { QensaiOpenClient } from './sdk/index.ts'
@@ -97,39 +95,41 @@ const client = new QensaiOpenClient({
 })
 
 const traceparent = generateTraceparent()
-const health = await client.getHealth(traceparent)
-console.log(health)
+const topics = await client.listSpocTopics('governance', traceparent)
+const decisions = await client.getResponseTable({ topic: 'crypto-agility-review', status: 'pending' }, traceparent)
+console.log({ topics, decisions })
 ```
 
-### 3. Use Standalone Utilities Independently
+### Example: BI Privacy Boundary & AI Script Precheck
 
 ```js
-import { scrubPII } from './utils/pii-scrubber.js'
-import { appendTraceSqlComment, generateTraceparent } from './utils/trace-context.js'
+import { sanitizeSpecForCloud } from './utils/cloud-sync-sanitizer.js'
+import { precheckBlenderScript, readReviewerAnswer } from './utils/blender-script-precheck.js'
 
-const scrubbed = scrubPII('Contact jane.doe@example.com or 555-867-5309')
-// -> { text: 'Contact [REDACTED-EMAIL] or [REDACTED-PHONE]', redactions: { EMAIL: 1, PHONE: 1 }, hadPII: true }
+// Strip literal client cell values while keeping table/column schema shape
+const cloudSafeSpec = sanitizeSpecForCloud(localModelSpec)
 
-const sql = appendTraceSqlComment('SELECT 1;', generateTraceparent())
-// -> "SELECT 1 /* traceparent='00-...' */;"
+// Flag unsafe imports/calls before executing AI-generated Blender Python
+const findings = precheckBlenderScript(generatedPythonScript)
+const review = readReviewerAnswer(reviewerModelOutput) // fail-closed: SAFE or NOT SAFE
 ```
 
 ---
 
 ## Open Surface vs. Proprietary Core
 
-This repository intentionally exposes **only** the public contracts, schemas, client wrappers, and general-purpose utilities. The following components remain **closed-source and proprietary** (including patent-pending mechanics):
+This repository intentionally exposes **only** public contracts, schemas, client wrappers, and general-purpose engineering utilities. Core backend implementations remain **closed-source and proprietary**, including:
 
 - Core intent-traversal and geometric governance scoring engines
 - Internal gate-enforcement pipelines, dual-key security ceremonies, and kill-switch watchdogs
-- Proprietary multi-tenant database schemas, row-level security policies, and ledger storage
+- Proprietary multi-tenant database schemas, row-level security policies, and audit ledgers
 - Production credentials, tenant identifiers, and internal deployment manifests
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for the high-level boundary diagram.
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for the high-level boundary diagrams.
 
 ---
 
 ## License & IP Scope
 
-- **Open Surface (this repository):** Licensed under the [Apache License 2.0](./LICENSE). You may freely inspect, use, and integrate these JSON schemas, TypeScript interfaces, and standalone utilities.
+- **Open Surface (this repository):** Licensed under the [Apache License 2.0](./LICENSE). You may freely inspect, use, and integrate these JSON schemas, TypeScript interfaces, CLI tools, and standalone utilities.
 - **Core Backend Services (closed-source):** All proprietary QenSAi control-plane services, intent-traversal engines, geometric governance scoring mechanics, dual-key security controls, database schemas, and associated patent-pending methods remain the exclusive intellectual property of **QenSAi Labs** and are **not** licensed under Apache 2.0.

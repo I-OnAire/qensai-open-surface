@@ -1,0 +1,23 @@
+{
+  "schema_version": "qensai.spoc-topic-catalog/v1",
+  "classification_filter": "governance",
+  "topics": [
+    {
+      "topic_id": "spoc-bi-semantic-refresh",
+      "title": "BI Semantic Model Refresh & Privacy Gate",
+      "classification": ["governance", "bi-workspace"],
+      "keywords": ["power-bi", "semantic-model", "bim", "privacy-boundary"],
+      "description": "Coordinates schema-only cloud sync validation before publishing Tabular Object Model updates.",
+      "scope": "bi-workspace"
+    },
+    {
+      "topic_id": "spoc-release-readiness",
+      "title": "Release Readiness & Drift Sign-Off",
+      "classification": ["governance", "release-ops"],
+      "keywords": ["drift", "proof-pack", "staging", "promotion"],
+      "description": "Standardized coordination topic for verifying health receipts and staging promotions prior to production release.",
+      "scope": "control-plane"
+    }
+  ],
+  "fetched_at": "2026-12-13T18:16:00.000Z"
+}

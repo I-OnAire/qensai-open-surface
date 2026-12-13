@@ -1,0 +1,23 @@
+{
+  "schema_version": "qensai.run-cost-receipt/v1",
+  "run_id": "8f2a4c10-9b7e-4d3a-a12f-6c8e0b5d1a99",
+  "total_cost": 0.0142,
+  "display": "$0.014",
+  "breakdown_lines": [
+    {
+      "label": "ExampleLLM (reasoning-v2)",
+      "tokens": "1,850 in / 620 out",
+      "cost": "$0.0124"
+    },
+    {
+      "label": "GPU (render-worker-01)",
+      "tokens": "3.6s compute",
+      "cost": "$0.0018"
+    }
+  ],
+  "budget_impact": {
+    "daily_after": 9.9858,
+    "monthly_after": 249.9858
+  },
+  "timestamp": "2026-12-13T18:00:05.000Z"
+}

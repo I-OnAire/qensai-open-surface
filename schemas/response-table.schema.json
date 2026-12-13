@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qensai.dev/schemas/response-table.v1.schema.json",
+  "title": "Relay Desk Decision Response Table",
+  "description": "Read-only structured decision table surfaced beside Relay Desk conversations. Each row pairs a governed question, explicit selectable options, recorded answer, and lifecycle status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "topic_slug",
+    "rows",
+    "generated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "qensai.response-table/v1"
+    },
+    "workspace_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "topic_slug": {
+      "type": ["string", "null"],
+      "description": "Optional bound governance topic identifier."
+    },
+    "oversight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "spoc_key"],
+      "properties": {
+        "topic": { "type": "string" },
+        "spoc_key": { "type": "string" }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["row_id", "question", "options", "answer", "status"],
+        "properties": {
+          "row_id": { "type": "string" },
+          "task_id": { "type": ["string", "null"] },
+          "thread_id": { "type": ["string", "null"] },
+          "question": { "type": "string", "minLength": 1 },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "answer": { "type": ["string", "null"] },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "staged", "posted"]
+          },
+          "updated_at": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
