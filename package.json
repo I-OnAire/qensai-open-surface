@@ -6,6 +6,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "test": "node --test tests/open-surface.test.mjs",
+    "demo": "node examples/demo.mjs",
     "lint:headers": "node tools/file-header-linter.mjs --root ."
   },
   "exports": {

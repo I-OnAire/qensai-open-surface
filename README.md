@@ -1,5 +1,6 @@
 # QenSAi Open Surface
 
+[![CI](https://github.com/I-OnAire/qensai-open-surface/actions/workflows/ci.yml/badge.svg)](https://github.com/I-OnAire/qensai-open-surface/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![Node.js >=20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](https://nodejs.org/)
 [![JSON Schema 2020-12](https://img.shields.io/badge/JSON%20Schema-2020--12-06b6d4.svg)](./schemas/)
@@ -82,10 +83,11 @@ qensai-open-surface/
 
 ## Quick Start & Verification
 
-Run the full test and schema validation suite (requires Node.js >= 20, zero `npm install` needed):
+Run the full test and schema validation suite or the 1-command end-to-end showcase (requires Node.js >= 20, zero `npm install` needed):
 
 ```bash
 npm test
+npm run demo
 ```
 
 Run the standalone polyglot file-header linter CLI:
