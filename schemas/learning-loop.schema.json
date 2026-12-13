@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qensai.dev/schemas/learning-loop.v1.schema.json",
+  "title": "Governed Feedback & Learning Loop",
+  "description": "Read-only contract for a closed-loop governance feedback cycle (from failure detection through staged proposal, human approval, policy update, and verified follow-on execution).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "loop_id",
+    "domain",
+    "status",
+    "stages",
+    "score_progression",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "qensai.learning-loop/v1"
+    },
+    "loop_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "domain": {
+      "type": "string",
+      "description": "Logical workspace or governance domain (e.g., bi-workspace, proposal-intel)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "awaiting_approval", "closed"]
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "detail", "recorded_at"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "task-fail",
+              "capture",
+              "detect",
+              "proposal-staged",
+              "approve",
+              "modify",
+              "next-task"
+            ]
+          },
+          "detail": { "type": "string" },
+          "recorded_at": { "type": ["string", "null"], "format": "date-time" },
+          "task_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "score_progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before", "after", "delta"],
+      "properties": {
+        "before": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "after": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "delta": { "type": ["number", "null"] }
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

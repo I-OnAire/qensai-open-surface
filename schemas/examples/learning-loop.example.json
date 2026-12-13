@@ -1,0 +1,56 @@
+{
+  "schema_version": "qensai.learning-loop/v1",
+  "loop_id": "4d82e710-2b9a-4c31-9e14-7a6b8c9d0e12",
+  "domain": "bi-workspace",
+  "status": "closed",
+  "stages": [
+    {
+      "id": "task-fail",
+      "detail": "Status: FAILED · Reason: Unsanitized sample values detected in cloud-sync payload · Domain: bi-workspace",
+      "recorded_at": "2026-12-12T14:05:00.000Z",
+      "task_id": "task-demo-0201"
+    },
+    {
+      "id": "capture",
+      "detail": "Pattern: PRIVACY_BOUNDARY_VIOLATION · Count: 2 · Domain: bi-workspace",
+      "recorded_at": "2026-12-12T14:05:02.000Z",
+      "task_id": null
+    },
+    {
+      "id": "detect",
+      "detail": "Root cause isolated to nested column profile topValues & stats fields.",
+      "recorded_at": "2026-12-12T14:12:00.000Z",
+      "task_id": null
+    },
+    {
+      "id": "proposal-staged",
+      "detail": "Staged cloud-sync sanitizer patch proposal via feedback relay (no direct privileged write).",
+      "recorded_at": "2026-12-12T14:20:00.000Z",
+      "task_id": "task-demo-0202"
+    },
+    {
+      "id": "approve",
+      "detail": "Operator verified unit tests and approved promotion.",
+      "recorded_at": "2026-12-12T15:00:00.000Z",
+      "task_id": null
+    },
+    {
+      "id": "modify",
+      "detail": "Policy & sanitizer deployed; cloud sync restricted to structural schema metadata.",
+      "recorded_at": "2026-12-12T15:05:00.000Z",
+      "task_id": null
+    },
+    {
+      "id": "next-task",
+      "detail": "Follow-on BI sync completed cleanly with 0 value-bearing fields leaked.",
+      "recorded_at": "2026-12-12T15:18:00.000Z",
+      "task_id": "task-demo-0205"
+    }
+  ],
+  "score_progression": {
+    "before": 0.72,
+    "after": 0.96,
+    "delta": 0.24
+  },
+  "updated_at": "2026-12-12T15:18:05.000Z"
+}

@@ -106,3 +106,5 @@ sequenceDiagram
 | `schemas/response-table.schema.json` | `qensai.response-table/v1` | Structured Relay Desk decision rows (`question · options · answer · status`) with SPOC oversight metadata. |
 | `schemas/spoc-topic-catalog.schema.json` | `qensai.spoc-topic-catalog/v1` | Organization-scoped SPOC topic template catalog for deterministic coordination. |
 | `schemas/run-cost-receipt.schema.json` | `qensai.run-cost-receipt/v1` | Itemized LLM token and GPU compute cost receipt with budget impact. |
+| `schemas/learning-loop.schema.json` | `qensai.learning-loop/v1` | Closed-loop governance feedback cycle (7 stages + before/after score progression). |
+| `schemas/media-clip-lineage.schema.json` | `qensai.media-clip-lineage/v1` | Media clip provenance tying source asset hash, timecode bounds, claims, and publication readiness. |

@@ -1,6 +1,6 @@
 {
   "name": "@qensai/open-surface",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Public JSON schemas, TypeScript client contracts, tri-state governance claim primitives, and zero-dependency engineering utilities for the QenSAi AI Governance & BI Suite.",
   "type": "module",
   "license": "Apache-2.0",
@@ -20,6 +20,8 @@
     "./utils/blender-script-precheck": "./utils/blender-script-precheck.js",
     "./utils/cloud-sync-sanitizer": "./utils/cloud-sync-sanitizer.js",
     "./utils/tabular-bim-types": "./utils/tabular-bim-types.ts",
+    "./utils/bi-auto-profiler": "./utils/bi-auto-profiler.js",
+    "./utils/cashflow-bill-matcher": "./utils/cashflow-bill-matcher.js",
     "./tools/file-header-linter": "./tools/file-header-linter.mjs"
   },
   "keywords": [

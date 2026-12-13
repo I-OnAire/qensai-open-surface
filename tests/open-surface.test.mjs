@@ -21,6 +21,8 @@ import {
 import { computeTokenCost, formatCost, generateRunCostReceipt } from '../utils/token-cost-meter.js'
 import { precheckBlenderScript, readReviewerAnswer } from '../utils/blender-script-precheck.js'
 import { sanitizeSpecForCloud } from '../utils/cloud-sync-sanitizer.js'
+import { profileTabularRows, recommendChart } from '../utils/bi-auto-profiler.js'
+import { matchBankRowsToBills } from '../utils/cashflow-bill-matcher.js'
 import { parseCanonicalHeader } from '../tools/file-header-linter.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -33,6 +35,8 @@ test('all JSON schemas and read-only examples parse cleanly with expected schema
     ['response-table', 'qensai.response-table/v1'],
     ['spoc-topic-catalog', 'qensai.spoc-topic-catalog/v1'],
     ['run-cost-receipt', 'qensai.run-cost-receipt/v1'],
+    ['learning-loop', 'qensai.learning-loop/v1'],
+    ['media-clip-lineage', 'qensai.media-clip-lineage/v1'],
   ]
 
   for (const [name, expectedVersion] of pairs) {
@@ -171,4 +175,36 @@ test('azure-powerbi-auth reads null defaults cleanly when env vars are unset', (
   const cfg = getAzurePowerBIConfig({})
   assert.equal(cfg.tenantId, null)
   assert.equal(cfg.clientId, null)
+})
+
+test('bi-auto-profiler infers column types/roles and recommends appropriate charts', () => {
+  const profile = profileTabularRows('MonthlyRevenue', [
+    { month_date: '2026-01-01', revenue: 12000, region: 'North' },
+    { month_date: '2026-02-01', revenue: 15400, region: 'South' },
+  ])
+  assert.equal(profile.rowCount, 2)
+  assert.equal(profile.columns.find((c) => c.name === 'month_date')?.role, 'date')
+  assert.equal(profile.columns.find((c) => c.name === 'revenue')?.role, 'measure')
+
+  const chart = recommendChart(profile)
+  assert.equal(chart.chartType, 'line')
+  assert.equal(chart.xAxis, 'month_date')
+  assert.equal(chart.yAxis, 'revenue')
+})
+
+test('cashflow-bill-matcher pairs bank debits to bills with one-to-one dedup', () => {
+  const bills = [
+    { id: 'b1', name: 'Cloud Hosting', payee: 'DigitalOcean', amount_due: 48.0, due_date: '2026-12-05' },
+    { id: 'b2', name: 'Fiber Internet', payee: 'Sonic', amount_due: 79.99, due_date: '2026-12-10' },
+  ]
+  const txns = [
+    { id: 't1', date: '2026-12-06', amount: -48.0, payee: 'DIGITALOCEAN.COM', transaction_type: 'debit' },
+    { id: 't2', date: '2026-12-11', amount: -82.5, payee: 'SONIC FIBER', transaction_type: 'debit' },
+  ]
+  const matches = matchBankRowsToBills(bills, txns)
+  assert.equal(matches.length, 2)
+  assert.equal(matches[0].billId, 'b1')
+  assert.equal(matches[0].strength, 'strong')
+  assert.equal(matches[1].billId, 'b2')
+  assert.equal(matches[1].strength, 'check')
 })

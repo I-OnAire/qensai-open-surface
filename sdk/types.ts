@@ -179,6 +179,55 @@ export interface RunCostReceipt {
   timestamp: string
 }
 
+export type LearningLoopStageId =
+  | 'task-fail'
+  | 'capture'
+  | 'detect'
+  | 'proposal-staged'
+  | 'approve'
+  | 'modify'
+  | 'next-task'
+
+export interface LearningLoop {
+  schema_version: 'qensai.learning-loop/v1'
+  loop_id: string
+  domain: string
+  status: 'open' | 'awaiting_approval' | 'closed'
+  stages: Array<{
+    id: LearningLoopStageId
+    detail: string
+    recorded_at: string | null
+    task_id?: string | null
+  }>
+  score_progression: {
+    before: number | null
+    after: number | null
+    delta: number | null
+  }
+  updated_at: string
+}
+
+export interface MediaClipLineage {
+  schema_version: 'qensai.media-clip-lineage/v1'
+  clip_id: string
+  source_asset: {
+    asset_id: string
+    sha256: string
+    duration_seconds: number
+  }
+  segment: {
+    start_seconds: number
+    end_seconds: number
+    title: string
+  }
+  editorial_claims?: Array<{
+    claim_text: string
+    verified: boolean
+  }>
+  readiness: 'draft' | 'review_required' | 'ready_to_publish' | 'blocked'
+  created_at: string
+}
+
 export interface ApiEnvelopeMeta {
   action?: string
   ts: string

@@ -21,11 +21,13 @@ This repository publishes the **open integration surface** of the QenSAi ecosyst
    - Multi-agent staging and routing via correlated **Relay Envelopes** (`qensai.relay-envelope/v1`).
    - Structured **Decision Response Tables** (`qensai.response-table/v1`) surfacing governed `question · options · answer · status` rows beside agent conversations.
    - Organization-scoped **SPOC Topic Catalogs** (`qensai.spoc-topic-catalog/v1`) for deterministic topic routing and reusable governance scoping.
-4. **Enterprise BI Workspaces (Power BI / Fabric / Privacy Boundary)**
-   - Tabular Object Model (`.bim`) TypeScript contracts, Entra ID (Azure AD) client-credentials workspace resolution, and a strict **Cloud-Sync Privacy Sanitizer** that preserves schema shape while stripping every literal client cell value.
-5. **AI Execution Safety, Cost Metering & Provenance Tooling**
-   - Line-level static safety precheck + fail-closed reviewer-verdict parser for AI-generated Blender Python scripts.
-   - DoS-resistant JSON depth/key/array guards, 1 MiB body caps, SSRF-safe HTTPS URL validation, W3C Trace Context Level 1 propagation, multi-provider LLM token cost receipts, and a polyglot canonical file-header linter CLI.
+4. **Enterprise BI Workspaces, Feedback Loops & Cashflow Reconciliation**
+   - Tabular Object Model (`.bim`) TypeScript contracts, automated column profiler & chart recommender, Entra ID (Azure AD) workspace resolution, and a strict **Cloud-Sync Privacy Sanitizer** that preserves schema shape while stripping every literal client cell value.
+   - Governed **Feedback & Learning Loop** contracts (`qensai.learning-loop/v1`) showing how BI workspaces propose tasks and track score progression without privileged control-plane writes.
+   - Deterministic **Cashflow Bank-to-Bill Reconciliation** matching (`strong | check | weak`) and a loopback-only **Python FastAPI** local companion pattern.
+5. **AI Execution Safety, Media Lineage, Ops Diagnostics & Provenance Tooling**
+   - Line-level static safety precheck + fail-closed reviewer-verdict parser for AI-generated Blender Python scripts, plus **Media Clip Lineage** contracts (`qensai.media-clip-lineage/v1`).
+   - DoS-resistant JSON depth/key/array guards, 1 MiB body caps, SSRF-safe HTTPS URL validation, W3C Trace Context Level 1 propagation, multi-provider LLM token cost receipts, polyglot canonical file-header linter CLI, Windows PowerShell port auditor, and context-isolated Electron preload bridge.
 
 ---
 
@@ -38,18 +40,20 @@ qensai-open-surface/
 ├── ARCHITECTURE.md                            # High-level system & privacy-boundary diagrams
 ├── LICENSE                                    # Apache-2.0 for open surface + proprietary backend notice
 ├── package.json                               # ESM package manifest (zero runtime dependencies)
-├── schemas/                                   # JSON Schema (Draft 2020-12) contracts + read-only examples
+├── schemas/                                   # 8 JSON Schemas (Draft 2020-12) + read-only examples
 │   ├── proof-pack.schema.json
 │   ├── health-drift-receipt.schema.json
 │   ├── relay-envelope.schema.json
 │   ├── response-table.schema.json
 │   ├── spoc-topic-catalog.schema.json
 │   ├── run-cost-receipt.schema.json
+│   ├── learning-loop.schema.json
+│   ├── media-clip-lineage.schema.json
 │   └── examples/
 ├── sdk/                                       # Public TypeScript contracts & HTTP client wrapper
 │   ├── types.ts
 │   ├── claims.ts                              # Single-authority tri-state claim phrasing
-│   ├── client.ts                              # W3C traceparent-aware client (Forge, Relay Desk, Response Table, SPOC)
+│   ├── client.ts                              # W3C traceparent-aware client (Forge, Relay Desk, Response Table, SPOC, Loops)
 │   └── index.ts
 ├── utils/                                     # Zero-dependency standalone engineering utilities
 │   ├── pii-scrubber.js                        # SSN, Luhn card, email, phone, IPv4, contextual bank redaction
@@ -58,8 +62,16 @@ qensai-open-surface/
 │   ├── token-cost-meter.js                    # Pure multi-provider token metering & run-cost receipt builder
 │   ├── blender-script-precheck.js             # Static safety scan & fail-closed reviewer parser for AI Blender Python
 │   ├── cloud-sync-sanitizer.js                # BI privacy boundary (strips literal cell values, preserves shape)
+│   ├── bi-auto-profiler.js                    # Tabular type/role profiler & BI chart recommendation engine
+│   ├── cashflow-bill-matcher.js               # Deterministic bank-to-bill reconciliation with 1-to-1 dedup
 │   ├── azure-powerbi-auth.js                  # Entra ID client-credentials & Power BI workspace resolver
 │   └── tabular-bim-types.ts                   # Power BI / Tabular Editor (.bim) contracts & safe naming helpers
+├── python/                                    # Loopback-only FastAPI + Pydantic local data companion pattern
+│   ├── fastapi_companion.py
+│   └── requirements.txt
+├── ops/                                       # Desktop & host diagnostics
+│   ├── Get-ListeningPortAudit.ps1             # Windows PowerShell listening-port & process risk auditor
+│   └── electron-safe-preload.js               # Context-isolated Electron contextBridge allowlist pattern
 ├── tools/
 │   └── file-header-linter.mjs                 # Polyglot canonical file-header & provenance scanner CLI
 └── tests/

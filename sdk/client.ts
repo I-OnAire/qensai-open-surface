@@ -13,6 +13,7 @@
 import type {
   ApiResponse,
   HealthDriftReceipt,
+  LearningLoop,
   ProofPack,
   RelayEnvelope,
   ResponseTable,
@@ -172,5 +173,10 @@ export class QensaiOpenClient {
   ): Promise<ApiResponse<{ topics: SpocTopicTemplate[] }>> {
     const suffix = classification ? `?classification=${encodeURIComponent(classification)}` : ''
     return this.request(`/api/spoc-topics${suffix}`, { method: 'GET', traceparent })
+  }
+
+  /** Fetch recent governed feedback & learning loops for a BI or agent workspace. */
+  async getLearningLoops(traceparent?: string): Promise<ApiResponse<{ latest: LearningLoop | null; history: LearningLoop[] }>> {
+    return this.request('/api/kpbi/learning-loops', { method: 'GET', traceparent })
   }
 }
