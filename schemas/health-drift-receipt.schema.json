@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qensai.dev/schemas/health-drift-receipt.v1.schema.json",
+  "title": "Health & Drift Proof Receipt",
+  "description": "Sanitized read-only receipt format for service liveness and organization-scoped drift verification runs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "service",
+    "status",
+    "drift_tier",
+    "integrity",
+    "checked_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "qensai.health-drift-receipt/v1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "service": {
+      "type": "string",
+      "description": "Logical service or workspace identifier (e.g. aiagf-portal, bi-workspace)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "degraded", "blocked"]
+    },
+    "drift_tier": {
+      "type": "string",
+      "enum": ["HEALTHY", "CAUTION", "WARNING", "CRITICAL", "RECOVERY"]
+    },
+    "step_sequence": {
+      "type": "array",
+      "description": "Optional ordered stages observed during a drift verification arc.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "tier", "recorded_at"],
+        "properties": {
+          "step": { "type": "string" },
+          "tier": {
+            "type": "string",
+            "enum": ["HEALTHY", "CAUTION", "WARNING", "CRITICAL", "RECOVERY"]
+          },
+          "recorded_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payload_sha256", "chain_verified", "trace_id"],
+      "properties": {
+        "payload_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "chain_verified": { "type": "boolean" },
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" }
+      }
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

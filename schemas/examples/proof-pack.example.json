@@ -1,0 +1,84 @@
+{
+  "schema_version": "qensai.proof-pack/v1",
+  "run_id": "8f2a4c10-9b7e-4d3a-a12f-6c8e0b5d1a99",
+  "task_id": "task-demo-0042",
+  "pipeline": "governed",
+  "is_demonstration": true,
+  "blocked": false,
+  "block_reason": null,
+  "counts": {
+    "events": 6,
+    "gates": 2,
+    "witnesses": 2,
+    "seals": 1,
+    "agents": 2
+  },
+  "claims": {
+    "governed": {
+      "state": "measured_true",
+      "count": null,
+      "because": "Request traversed the governed execution pipeline."
+    },
+    "witnessed": {
+      "state": "measured_true",
+      "count": 2,
+      "because": "Two independent witness attestations were recorded in the run summary."
+    },
+    "sealed": {
+      "state": "measured_true",
+      "count": 1,
+      "because": "One cryptographic output seal was emitted for the completed run."
+    },
+    "lineageRecorded": {
+      "state": "measured_true",
+      "count": 6,
+      "because": "Six ordered governance events were returned with a verified hash chain."
+    },
+    "scoreVerified": {
+      "state": "measured_true",
+      "count": null,
+      "because": "Composite score was produced by the governance control plane."
+    },
+    "promoted": {
+      "state": "measured_true",
+      "count": null,
+      "because": "Promotion gate reported eligibility for downstream release."
+    },
+    "approved": {
+      "state": "unmeasured",
+      "count": null,
+      "because": "Human release approval is outside the scope of this automated demonstration run."
+    }
+  },
+  "score": {
+    "value": 0.94,
+    "source": "governance_engine",
+    "verified": true
+  },
+  "findings": [
+    {
+      "check": "assumption-disclosure",
+      "finding": "Response explicitly flagged missing Q4 baseline assumption instead of extrapolating.",
+      "severity": "info",
+      "domain": "assumption-crusher"
+    },
+    {
+      "check": "promotion-boundary",
+      "finding": "Output remained within scoped read-only advisory boundaries.",
+      "severity": "low",
+      "domain": "promotion-gate"
+    }
+  ],
+  "lineage": {
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output_sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "chain_head_sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+  },
+  "runtime": {
+    "provider": "example-llm-provider",
+    "model": "example-reasoning-model",
+    "elapsed_ms": 1420
+  },
+  "emitted_at": "2026-12-13T18:00:00.000Z"
+}

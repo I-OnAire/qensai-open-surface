@@ -1,0 +1,19 @@
+{
+  "schema_version": "qensai.relay-envelope/v1",
+  "envelope_id": "c4e8a102-3d19-4b7f-8a5e-91b0f2c4e677",
+  "direction": "outbox",
+  "thread_id": "bi-workspace-quarterly-review-20261213",
+  "task_id": "task-demo-0088",
+  "target_service": "bi-workspace",
+  "action": "stage",
+  "payload": {
+    "kind": "workspace-report-request",
+    "title": "Validate Q4 Semantic Model Refresh",
+    "report_type": "executive-summary",
+    "period": "2026-Q4",
+    "read_only": true
+  },
+  "payload_sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+  "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+  "created_at": "2026-12-13T18:02:15.000Z"
+}

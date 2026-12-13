@@ -1,0 +1,27 @@
+{
+  "name": "@qensai/open-surface",
+  "version": "0.1.0",
+  "description": "Public schemas, TypeScript client contracts, and standalone utilities for the QenSAi AI Governance & BI suite.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./sdk/index.ts",
+    "./claims": "./sdk/claims.ts",
+    "./client": "./sdk/client.ts",
+    "./utils/pii-scrubber": "./utils/pii-scrubber.js",
+    "./utils/trace-context": "./utils/trace-context.js",
+    "./utils/azure-powerbi-auth": "./utils/azure-powerbi-auth.js"
+  },
+  "keywords": [
+    "ai-governance",
+    "prompt-forge",
+    "proof-pack",
+    "relay-desk",
+    "w3c-trace-context",
+    "pii-redaction",
+    "power-bi"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

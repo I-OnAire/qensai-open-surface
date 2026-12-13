@@ -1,0 +1,40 @@
+{
+  "schema_version": "qensai.health-drift-receipt/v1",
+  "receipt_id": "3c1b7e90-5a2d-4f88-9e11-0d4f8a7c2b10",
+  "service": "aiagf-portal",
+  "status": "ok",
+  "drift_tier": "RECOVERY",
+  "step_sequence": [
+    {
+      "step": "seed_healthy",
+      "tier": "HEALTHY",
+      "recorded_at": "2026-12-13T17:55:00.000Z"
+    },
+    {
+      "step": "inject_caution",
+      "tier": "CAUTION",
+      "recorded_at": "2026-12-13T17:55:12.000Z"
+    },
+    {
+      "step": "inject_warning",
+      "tier": "WARNING",
+      "recorded_at": "2026-12-13T17:55:24.000Z"
+    },
+    {
+      "step": "inject_critical",
+      "tier": "CRITICAL",
+      "recorded_at": "2026-12-13T17:55:36.000Z"
+    },
+    {
+      "step": "restore_healthy",
+      "tier": "RECOVERY",
+      "recorded_at": "2026-12-13T17:55:48.000Z"
+    }
+  ],
+  "integrity": {
+    "payload_sha256": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+    "chain_verified": true,
+    "trace_id": "0af7651916cd43dd8448eb211c80319c"
+  },
+  "checked_at": "2026-12-13T17:56:00.000Z"
+}

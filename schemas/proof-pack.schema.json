@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qensai.dev/schemas/proof-pack.v1.schema.json",
+  "title": "Prompt Forge Proof Pack",
+  "description": "Read-only governance receipt emitted for a Prompt Forge run. Every governance claim uses a tri-state contract (measured_true, measured_false, unmeasured) so unrecorded signals never collapse to zero or silently render as a pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "pipeline",
+    "is_demonstration",
+    "blocked",
+    "counts",
+    "claims",
+    "score",
+    "lineage",
+    "runtime",
+    "emitted_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "qensai.proof-pack/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "task_id": {
+      "type": ["string", "null"]
+    },
+    "pipeline": {
+      "type": "string",
+      "enum": ["governed", "direct-ai"]
+    },
+    "is_demonstration": {
+      "type": "boolean"
+    },
+    "blocked": {
+      "type": "boolean"
+    },
+    "block_reason": {
+      "type": ["string", "null"]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events", "gates", "witnesses", "seals", "agents"],
+      "properties": {
+        "events": { "type": ["integer", "null"], "minimum": 0 },
+        "gates": { "type": ["integer", "null"], "minimum": 0 },
+        "witnesses": { "type": ["integer", "null"], "minimum": 0 },
+        "seals": { "type": ["integer", "null"], "minimum": 0 },
+        "agents": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "governed",
+        "witnessed",
+        "sealed",
+        "lineageRecorded",
+        "scoreVerified",
+        "promoted",
+        "approved"
+      ],
+      "properties": {
+        "governed": { "$ref": "#/$defs/claim" },
+        "witnessed": { "$ref": "#/$defs/claim" },
+        "sealed": { "$ref": "#/$defs/claim" },
+        "lineageRecorded": { "$ref": "#/$defs/claim" },
+        "scoreVerified": { "$ref": "#/$defs/claim" },
+        "promoted": { "$ref": "#/$defs/claim" },
+        "approved": { "$ref": "#/$defs/claim" }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source", "verified"],
+      "properties": {
+        "value": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "source": {
+          "type": "string",
+          "enum": ["governance_engine", "model_diagnostic", "demonstration", "none"]
+        },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "finding", "severity", "domain"],
+        "properties": {
+          "check": { "type": "string" },
+          "finding": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["info", "low", "medium", "high", "critical"]
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "promotion-gate",
+              "assumption-crusher",
+              "contradiction-hunter",
+              "signal-compass",
+              "workflow-integrity"
+            ]
+          }
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trace_id", "input_sha256", "output_sha256", "chain_head_sha256"],
+      "properties": {
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "input_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "output_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "chain_head_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "elapsed_ms"],
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "elapsed_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "emitted_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "count", "because"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["measured_true", "measured_false", "unmeasured"]
+        },
+        "count": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "because": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
