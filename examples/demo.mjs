@@ -74,4 +74,8 @@ const states = Object.entries(proofPack.claims).map(([k, v]) => `${k}=${v.state}
 console.log('\n5) Token Cost Metering & Tri-State Proof Pack')
 console.log('   run cost    :', formatCost(cost.total_cost), `(${cost.input_tokens} in / ${cost.output_tokens} out)`)
 console.log('   claims      :', states)
+console.log('\nExplore live interactive demos:')
+console.log('   Prompt Forge (Start Here) : https://qensai.dev/?page=start-here')
+console.log('   Engineering Proof         : https://qensai.dev/showcase/engineering-proof-walkthrough.html')
+console.log('   Research & Blog           : https://bots.qensai.dev/research | https://bots.qensai.dev/blog')
 console.log('\n=== Demo Complete ===\n')

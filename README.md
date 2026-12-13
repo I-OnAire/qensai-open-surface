@@ -12,6 +12,25 @@ This repository publishes the **open integration surface** of the QenSAi ecosyst
 
 ---
 
+## Live Demos, Presentations & Deep Dives
+
+Every schema and utility in this repository backs a live interactive surface you can explore right now:
+
+| Experience | Live Link | What It Showcases |
+|---|---|---|
+| **Prompt Forge · Start Here** | [qensai.dev/?page=start-here](https://qensai.dev/?page=start-here) | Interactive guided journey into governed AI, 4-step pipeline stepper, and Raw vs. Governed previews |
+| **Prompt Forge Workbench** | [qensai.dev/?page=forge](https://qensai.dev/?page=forge) | Run prompts live, inspect tri-state governance claims (`sdk/claims.ts`), and export Proof Packs (`schemas/proof-pack.schema.json`) |
+| **Governance Wash** | [qensai.dev/?page=governance-wash](https://qensai.dev/?page=governance-wash) | Side-by-side raw vs. governed AI output diffs and applied corrections |
+| **Mind's Eye Registry Explorer** | [qensai.dev/?page=minds-eye](https://qensai.dev/?page=minds-eye) | Public read-only governance registry and reference map |
+| **Before an Agent Acts (Showcase)** | [qensai.dev/showcase/before-an-agent-acts.html](https://qensai.dev/showcase/before-an-agent-acts.html) | Interactive executive & engineering presentation on preflighting and bounding AI agents |
+| **Engineering Proof Walkthrough** | [qensai.dev/showcase/engineering-proof-walkthrough.html](https://qensai.dev/showcase/engineering-proof-walkthrough.html) | End-to-end walkthrough of verifiable receipts, lineage, and fail-closed gates |
+| **ISO/IEC 42001 Governance** | [qensai.dev/showcase/iso-42001-governance.html](https://qensai.dev/showcase/iso-42001-governance.html) | How the control plane maps to ISO/IEC 42001 AI management controls |
+| **Accountable Agent Operations** | [qensai.dev/showcase/accountable-agent-operations.html](https://qensai.dev/showcase/accountable-agent-operations.html) | Multi-agent oversight, Relay Desk, and Decision Response Tables in action |
+| **System Map & Walkthrough** | [AIAGF System Map](https://qensai.dev/guides/aiagf-system-map.html) · [Guided Walkthrough](https://qensai.dev/guides/qensai-walkthrough.html) | Visual architecture map across capabilities, workflows, and governed workspaces |
+| **Research & Blog** | [Research](https://bots.qensai.dev/research) · [Blog](https://bots.qensai.dev/blog) · [Ecosystem](https://bots.qensai.dev/ecosystem) | Technical papers, governance case studies, and full product ecosystem overview |
+
+---
+
 ## What the Suite Covers (Builder's Perspective)
 
 1. **AIAGF Governance Control Plane**
